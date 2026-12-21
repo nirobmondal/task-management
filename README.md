@@ -4,11 +4,15 @@ A simple RESTful API for managing tasks, built with Node.js and Express.
 
 ## Setup and Installation
 
-1.  Clone the repository to your local machine.
-2.  Install the required dependencies using npm:
-    ```sh
-    npm install
-    ```
+1. Clone the repository:
+   ```sh
+   git clone https://github.com/nirob357/task-management-api.git
+   cd task-management-api
+   ```
+2. Install the required dependencies using npm:
+   ```sh
+   npm install
+   ```
 
 ## Running the Application
 
@@ -28,3 +32,7 @@ The following endpoints are available:
 - `GET /tasks`: Retrieves a list of all tasks.
 - `GET /task/:id`: Retrieves a single task by its unique ID.
 - `GET /health`: Returns the health status and uptime of the application.
+
+## License
+
+This project is licensed under the `ISC` license as declared in `package.json`.
