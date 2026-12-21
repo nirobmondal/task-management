@@ -1,37 +1,84 @@
-# Task Management
+# Task Management API
 
-A simple RESTful API for managing tasks, built with Node.js and Express.
+Lightweight Express 5 REST API for retrieving tasks from an in-memory collection and checking service health.
 
-## Setup and Installation
+## Overview
 
-1. Clone the repository:
-   ```sh
-   git clone https://github.com/nirob357/task-management-api.git
-   cd task-management-api
-   ```
-2. Install the required dependencies using npm:
-   ```sh
-   npm install
-   ```
+This project demonstrates modular routing with Express Router (`src/routes/tasks.js`), numeric ID validation, basic HTTP error handling (`400` and `404`), and a health endpoint. Sample API output files (`api-responses.txt` and `task-responses.json`) are included at the repository root.
 
-## Running the Application
+## Features
 
-To start the server, run the following command from the project root:
+- List all tasks from the in-memory dataset
+- Fetch a single task by numeric ID with validation (`400 Invalid ID format`, `404 Task not found`)
+- Serve the task router under both `/tasks` and `/task`
+- Health check endpoint returning status and process uptime
 
-```sh
-npm start
+## Tech Stack
+
+- **Runtime:** Node.js (CommonJS)
+- **Framework:** Express 5 (`express`)
+
+## Project Structure
+
+```text
+task-management-api/
+├── src/
+│   ├── index.js            # Express app entry point (port 3000)
+│   └── routes/
+│       └── tasks.js        # Task list and lookup router
+├── api-responses.txt       # Sample single-task API output notes
+├── task-responses.json     # Sample JSON output for task list
+├── package.json
+└── README.md
 ```
-
-The server will start and listen on `http://localhost:3000`.
 
 ## API Endpoints
 
-The following endpoints are available:
+Base URL: `http://localhost:3000`
 
-- `GET /`: Displays a welcome message to confirm the API is running.
-- `GET /tasks`: Retrieves a list of all tasks.
-- `GET /task/:id`: Retrieves a single task by its unique ID.
-- `GET /health`: Returns the health status and uptime of the application.
+| Method | Endpoint | Description |
+| --- | --- | --- |
+| `GET` | `/` | Returns welcome text (`Task Management API is running!`) |
+| `GET` | `/tasks` | Returns all tasks |
+| `GET` | `/tasks/:id` | Returns a single task by numeric ID |
+| `GET` | `/task` | Alias of `/tasks` (same router mount) |
+| `GET` | `/task/:id` | Alias of `/tasks/:id` |
+| `GET` | `/health` | Returns a JSON array with `status` and startup `uptime` |
+
+### Sample Response (`GET /tasks/1`)
+
+```json
+{
+  "id": 1,
+  "title": "Learn Node.js",
+  "completed": false,
+  "priority": "high",
+  "createdAt": "2025-11-03T11:17:28.224Z"
+}
+```
+
+## Local Setup
+
+### Prerequisites
+
+- Node.js and npm
+
+### Installation and Run
+
+```bash
+git clone https://github.com/nirob357/task-management-api.git
+cd task-management-api
+npm install
+npm start
+```
+
+The server listens on `http://localhost:3000`.
+
+## Scripts
+
+| Command | Description |
+| --- | --- |
+| `npm start` | Run `node src/index.js` |
 
 ## License
 
